@@ -40,10 +40,10 @@ With that mantra in mind. I went to testing out a new algorithm. I adapted the (
 ```
 constructor(props) {
  super(props);
-  **this.state = {paper: [],};**
+  this.state = {paper: [],};
 }
 componentDidMount() {
-**this.setState({ paper: 2 });**
+this.setState({ paper: 2 });
 
 render() {
  return (<div className="App"><p>{this.state.paper}</p>....)
