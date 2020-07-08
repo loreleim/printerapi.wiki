@@ -1,12 +1,58 @@
 # Dev Log for a Print Shop Dashboard
 
 ## July 03 2020
-Initial idea to make a contactless order, pay and print system for Print Shop/digital-upload-to-processing organizations. Services like Square don't have options for client side upload to a server. And the square service is an added fee for companies to use. How can we make something like Square but give agencies the ability to already work with the payment systems they have in place. So with this, I wanted to explore the realms of building a web based dashboard where staff have the ability to view, process, and edit inventory. Further, these mechanics needed some backend data to pull from. Utilization of firebase would allow for real time data. Which is perfect for timestamps and new orders. 
+Initial idea to make a contactless order, pay and print system for Print Shop/digital-upload-to-processing organizations. Services like Square don't have options for client side upload to a server. And the square service is an added fee for companies to use. I wanted to make a system like Square but give agencies the ability to already work with the payment systems they have in place. Minimizing web payment allowed for security implementation, and potential student card payments. With this idea in mind, I wanted to build a web based dashboard where staff have the ability to view, process, and edit inventory. Further, these mechanics needed some backend data to pull from. Utilization of firebase would allow for real time data. Which is perfect for timestamps and new orders. 
 
 ## July 05 2020
 First day was spent setting up the react app, uploading dependencies, and making new folder directories. After the initial backend setup, I went into conceptualizing the flow of the application. The first concept is based off of school pay & print system. Many art & design universities have print labs or specialized studios. This application is intended to give students and staff an alternative to physical printing. This system would remove the process of having to touch a community computer, mouse, or printer touchscreen. It also protects employees by lowering the amount of people coming in and out of the shop. Beyond the contemporary needs of 2020. This ordering system was problematic even before everything went down. Here were some places for improvement: 
 1. Orders were being sent via email from staff. No logs were being made. 
 2. Running out of media halfway through a print. 
+3. Orders being lost in inbox
+4. No way to record staff orders vs. student orders
+5. Orders getting lost, no way to see if it was finished, or stored away
 
 ## July 06 2020
-So today was Firebase exploration and getting that working. The first challenge was getting our app to pull from a firebase dataset. I spent many hours reading up firebase, how it works, & how it stores data. I ultimately decided on a [denormalized database](https://firebase.google.com/docs/database/ios/structure-data), a set of data without the typical nested structure. This allowed me to pull data from an unique ID without needing the parent tree it was built in! Conceptually it allows me to do pull data like .ref("uncoated matte text") instead of .ref("/paper/type/uncoated matte text"). Firebase also had [query functions](https://firebase.google.com/docs/firestore/query-data/queries) that allowed me to pull in specific data whenever needed. This would help me when building out forms for the client-side. As much as I understood that, I still spend about 3 hours trying to get data to come through on the application 😭 My error was spending time on outdated YouTube tutorials. Where many tutorials used the .on("value", (snapshot) =>) arrow function...the newest version of Firebase, which used a Cloud based dataset, depended on a new function .onSnapshot. Woohoo, dependable [documentation](https://firebase.google.com/docs/firestore/query-data/listen)! This first test was used with some console.log() calls & it worked plus live updates! I've currently built it on the onComponentDidMount() event. Will have to look into if its best on a hook, in the render, etc. Our next big overhaul was to get data out of its console.log() form and into a react map.
+So today was Firebase exploration and getting that working. The first challenge was getting our app to pull from a firebase dataset. I spent many hours reading up firebase, how it works, & how it stores data. I ultimately decided on a [denormalized database](https://firebase.google.com/docs/database/ios/structure-data), a set of data without the typical nested structure. This allowed me to pull data from an unique ID without needing the parent tree it was built in! Conceptually it allows me to do pull data like .ref("uncoated matte text") instead of .ref("/paper/type/uncoated matte text"). Firebase also had [query functions](https://firebase.google.com/docs/firestore/query-data/queries) that allowed me to pull in specific data whenever needed. This would help me when building out forms for the client-side. As much as I understood that, I still spend about 3 hours trying to get data to come through on the application 😭 My error was spending time on outdated YouTube tutorials. Where many tutorials used the .on("value", (snapshot) =>) arrow function...the newest version of Firebase, which used a Cloud based dataset, depended on a new function .onSnapshot. Woohoo, dependable [documentation](https://firebase.google.com/docs/firestore/query-data/listen)! This first test was used with some console.log() calls & it worked (it even live updates with changes to the database)! I've currently built the firebase pull on the ComponentDidMount() event. I will have to investigate and see if its best in a different hook or even app return{}. The next big overhaul was to get the data out of its console.log() form and into a react map.
+
+## July 07 2020
+Today was about getting the data from firebase to display via HTML. By the end of the day yesterday, my current algorithm was:
+```
+chicken.forEach(function (doc) {
+ names.push(doc.id);
+ descriptions.push(doc.data().description);
+ sizes.push(doc.data().size);
+ console.log(doc.id, "has the content: ", doc.data());
+});
+```
+This old algorithm was basically me trying to successfully display the firebase data via console.log. BUT the forEach loop was a little problematic. It didn't allow me to assign nested data. It would also cause some problems when I wanted to load data via html with a .map() function. Knowing this, I scrapped the function and started anew. Viewing a couple tutorials I stumbled across an example that utilized the useState hook. I coded out an adaptation as so: 
+```
+function yeah() {
+ const [data, setData] = useState([]);
+ useEffect(() => {
+  const hello = firebase.firestore().collection("paper").onSnapshot((frick) => {const data = frick.docs.map((doc) => doc.data()); 
+  this.setData(data);
+  console.log(setData);});
+  return () => hello();})
+ };
+```
+TL;DR it didn't work. I kept getting a this.useState is not a function error, no matter what fix would be. From declaring a const test = this; test.useState, or doing a bind(this) the same useState error kept popping up. (yes I had defined a this.state in my constructor, so that couldn't be it either) But even if that was solved I looked at the code and realized by defining a function() I'd have to refresh the page to get it to run again. That was too extra. useState was also one of those methods that don't auto merge any update objects. I needed real time data! Everything came with its negatives, I knew it could be simplified. So I took a step away from the computer and went to the drawing board. I decided I needed something as simple as: **Define an empty array with .state in my constructor. Get the firebase, pull a snapshot, define a const, find a way to replace the array state with the const. **
+With that mantra in mind. I went to testing out a new algorithm. I adapted the () => arrow method for my param in the .onSnapshot. Because shorter code is always sexy. And even looked into some ways to get .setState to work. I started small here and just defined an empty array in my constructor. And did a this.setState() in different parts of the Component did mount. I also threw the test into my render to see if it would display the number. Here is an example of what I did.  
+```
+constructor(props) {
+ super(props);
+  **this.state = {paper: [],};**
+}
+componentDidMount() {
+**this.setState({ paper: 2 });**
+
+render() {
+ return (<div className="App"><p>{this.state.paper}</p>....)
+```
+Doing this helped me understand how the .setState renders. Before this test, I was even having issues with .setState not rendering arrays. (And then I remembered arrays need to be mapped). Getting this simple .setState working helped me better visualize the way my data needed to be properly called up. With this newfound understanding, I was ready to fix the .onSnapshot and get it working. 
+```
+ .onSnapshot((chicken) => {
+  const frick = chicken.docs.map((doc) => ({
+   id: doc.id,
+   ...doc.data(),}));
+```
+Combining all those iterations, I finally got it to a working version. This time, I called in my constructor and passed through the props. I defined a this.state which would late be filled in my firebase function. I went through, simplified my function. And called in the data with a spread operator. This spread operator meant I didn't have to rewrite every field from firebase. Instead of having to do "caption: doc.data().description" for every field, I could just "...doc.data()" & use the field names as defined in firebase. Rock n' Roll! 
