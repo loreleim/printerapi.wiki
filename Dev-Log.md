@@ -56,4 +56,6 @@ Doing this helped me understand how the .setState renders. Before this test, I w
    ...doc.data(),}));
 ```
 Combining all those iterations, I finally got it to a working version. This time, I called in my constructor and passed through the props. I defined a this.state which would late be filled in my firebase function. I went through, simplified my function. And called in the data with a spread operator. This spread operator meant I didn't have to rewrite every field from firebase. Instead of having to do "caption: doc.data().description" for every field, I could just "...doc.data()" & use the field names as defined in firebase. Rock n' Roll! 
-![](https://media.giphy.com/media/QyQB1DHmQ9G41XGRUs/giphy.gif)
+* ![](https://media.giphy.com/media/QyQB1DHmQ9G41XGRUs/giphy.gif)
+## Day Five
+Taking a break from firebase and jumping into the Router of the app. 
