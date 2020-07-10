@@ -57,5 +57,28 @@ Doing this helped me understand how the .setState renders. Before this test, I w
 ```
 Combining all those iterations, I finally got it to a working version. This time, I called in my constructor and passed through the props. I defined a this.state which would late be filled in my firebase function. I went through, simplified my function. And called in the data with a spread operator. This spread operator meant I didn't have to rewrite every field from firebase. Instead of having to do "caption: doc.data().description" for every field, I could just "...doc.data()" & use the field names as defined in firebase. Rock n' Roll! 
 * ![](https://media.giphy.com/media/QyQB1DHmQ9G41XGRUs/giphy.gif)
+
 ## Day Five: Protected Routes, User Accounts, Adding Firebase Data via HTML
-(09 July 2020) Taking a break from firebase and jumping into the Router of the app. On a customer level, I know I wanted to make an Order Page, Order Status, and Estimate page. So I got those through a folder structure, set it up in a BrowserRouter, pulled it through my app.js and got the links working in my Nav component. Total bliss, as I got no errors with my setup! Woohooo, next I wanted to take a look into logins. I knew I wanted to make a dashboard system. Where an admin/worker can edit inventory stock and view orders. This meant I needed to find a way where a login allowed a certain page to load. I could get this done with Firebase's Auth system. So, following a tutorial, I pulled code and made some edits to create a Protected Route. Today was a lucky one, and I got no errors on run. Perfect, so now when anyone goes to the /dashboard page, it will redirect to the login page if a user isn't detected. I'll later have to find a way to manage users, but otherwise this worked great! I told myself no more firebase, but I also wanted to figure out how to ADD data to a firebase collection. 
+(09 July 2020) Taking a break from firebase and jumping into the Router of the app. On a customer level, I know I wanted to make an Order Page, Order Status, and Estimate page. So I got those through a folder structure, set it up in a BrowserRouter, pulled it through my app.js and got the links working in my Nav component. Total bliss, as I got no errors with my setup!
+* ![](https://media.giphy.com/media/U2Klm5uV2byKUvEeGv/giphy.gif) 
+***
+Woohooo, next I wanted to take a look into logins. I knew I wanted to make a dashboard system. Where an admin/worker can edit inventory stock and view orders. This meant I needed to find a way where a login allowed a certain page to load. I could get this done with Firebase's Auth system. So, following a tutorial, I pulled code and made some edits to create a Protected Route. Today was a lucky one, and I got no errors on run. Perfect, so now when anyone goes to the /dashboard page, it will redirect to the login page if a user isn't detected. I'll later have to find a way to manage users, but otherwise this worked great! I told myself no more firebase, but I also wanted to figure out how to ADD data to a firebase collection. So here we go. 
+***
+I stumbled upon the firebase.set() method. So that when called, this is code would push data to a database. 
+```
+addPaper() {
+ firebase.firestore().collection("paper").doc(`${this.state.PaperName}`).set({
+  description: `${this.state.NewDescription}`,
+  reams: `${this.state.NewReams}`,
+  sheetsPerReam: `${this.state.NewSheetsPerReam}`,
+  uses: `${this.state.NewUses}`,
+  weight: `${this.state.NewWeight}`,
+  });
+};
+```
+I had an error where "react this.state is not defined". After some experience with this happening in the firebase display, I realized it had to do with my function type. I had to push through my props/state. I did this by defining an arrow function instead. 
+```
+addPaper = () => {....};
+```
+This worked, but when it .set() to the firebase collection, numbers are saving as strings instead of #'s. Will have to debug. 
+## Day Six: Login User Data
