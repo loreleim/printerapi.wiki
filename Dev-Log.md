@@ -81,4 +81,5 @@ I had an error where "react this.state is not defined". After some experience wi
 addPaper = () => {....};
 ```
 This worked, but when it .set() to the firebase collection, numbers are saving as strings instead of #'s. Will have to debug. 
-## Day Six: Login User Data
+
+## Day Six: Connect Login to User Data
