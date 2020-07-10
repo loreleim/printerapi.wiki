@@ -83,3 +83,18 @@ addPaper = () => {....};
 This worked, but when it .set() to the firebase collection, numbers are saving as strings instead of #'s. Will have to debug. 
 
 ## Day Six: Connect Login to User Data
+Today I wanted to find out a way to display a user's name when logged in. Not only will this give us a little greeting at the top, but it would also allow us to give accountability to orders. Read up on the [Firebase User Documentation](https://firebase.google.com/docs/auth/web/manage-users) and settled on exploring the .auth() method for pulling data. I wasn't too sure where this data was coming from since a user collection wasn't made in my database. So I built a component, pulled it through the dashboard and did a console log to see what info was available. And this was the output: 
+```
+this is the user: [object Object]
+```
+Seems like I was missing the .providerData so I did this instead and got null outputs on the Name and PhotoURL.
+```
+if (user != null) {
+ user.providerData.forEach(function (profile) {
+ console.log("Sign-in provider: " + profile.providerId);
+ console.log("  Provider-specific UID: " + profile.uid);
+ console.log("  Name: " + profile.displayName);
+ console.log("  Email: " + profile.email);
+ console.log("  Photo URL: " + profile.photoURL);
+});
+```
