@@ -1,9 +1,9 @@
 # Dev Log for a Print Shop Dashboard
 
-## Day One
+## Day One: Concept
 (03 July 2020) Initial idea to make a contactless order, pay and print system for Print Shop/digital-upload-to-processing organizations. Services like Square don't have options for client side upload to a server. And the square service is an added fee for companies to use. I wanted to make a system like Square but give agencies the ability to already work with the payment systems they have in place. Minimizing web payment allowed for security implementation, and potential student card payments. With this idea in mind, I wanted to build a web based dashboard where staff have the ability to view, process, and edit inventory. Further, these mechanics needed some backend data to pull from. Utilization of firebase would allow for real time data. Which is perfect for timestamps and new orders. 
 
-## Day Two
+## Day Two: Setup & UX
 (05 July 2020) First day was spent setting up the react app, uploading dependencies, and making new folder directories. After the initial backend setup, I went into conceptualizing the flow of the application. The first concept is based off of school pay & print system. Many art & design universities have print labs or specialized studios. This application is intended to give students and staff an alternative to physical printing. This system would remove the process of having to touch a community computer, mouse, or printer touchscreen. It also protects employees by lowering the amount of people coming in and out of the shop. Beyond the contemporary needs of 2020. This ordering system was problematic even before everything went down. Here were some places for improvement: 
 1. Orders were being sent via email from staff. No logs were being made. 
 2. Running out of media halfway through a print. 
@@ -11,10 +11,10 @@
 4. No way to record staff orders vs. student orders
 5. Orders getting lost, no way to see if it was finished, or stored away
 
-## Day Three
+## Day Three: Pulling Data from Firebase
 (06 July 2020) So today was Firebase exploration and getting that working. The first challenge was getting our app to pull from a firebase dataset. I spent many hours reading up firebase, how it works, & how it stores data. I ultimately decided on a [denormalized database](https://firebase.google.com/docs/database/ios/structure-data), a set of data without the typical nested structure. This allowed me to pull data from an unique ID without needing the parent tree it was built in! Conceptually it allows me to do pull data like .ref("uncoated matte text") instead of .ref("/paper/type/uncoated matte text"). Firebase also had [query functions](https://firebase.google.com/docs/firestore/query-data/queries) that allowed me to pull in specific data whenever needed. This would help me when building out forms for the client-side. As much as I understood that, I still spend about 3 hours trying to get data to come through on the application 😭 My error was spending time on outdated YouTube tutorials. Where many tutorials used the .on("value", (snapshot) =>) arrow function...the newest version of Firebase, which used a Cloud based dataset, depended on a new function .onSnapshot. Woohoo, dependable [documentation](https://firebase.google.com/docs/firestore/query-data/listen)! This first test was used with some console.log() calls & it worked (it even live updates with changes to the database)! I've currently built the firebase pull on the ComponentDidMount() event. I will have to investigate and see if its best in a different hook or even app return{}. The next big overhaul was to get the data out of its console.log() form and into a react map.
 
-## Day Four
+## Day Four: Displaying Data from Firebase
 (07 July 2020) Today was about getting the data from firebase to display via HTML. By the end of the day yesterday, my current algorithm was:
 ```
 chicken.forEach(function (doc) {
@@ -57,5 +57,5 @@ Doing this helped me understand how the .setState renders. Before this test, I w
 ```
 Combining all those iterations, I finally got it to a working version. This time, I called in my constructor and passed through the props. I defined a this.state which would late be filled in my firebase function. I went through, simplified my function. And called in the data with a spread operator. This spread operator meant I didn't have to rewrite every field from firebase. Instead of having to do "caption: doc.data().description" for every field, I could just "...doc.data()" & use the field names as defined in firebase. Rock n' Roll! 
 * ![](https://media.giphy.com/media/QyQB1DHmQ9G41XGRUs/giphy.gif)
-## Day Five
+## Day Five: Protected Routes, User Accounts, Adding Firebase Data via HTML
 (09 July 2020) Taking a break from firebase and jumping into the Router of the app. On a customer level, I know I wanted to make an Order Page, Order Status, and Estimate page. So I got those through a folder structure, set it up in a BrowserRouter, pulled it through my app.js and got the links working in my Nav component. Total bliss, as I got no errors with my setup! Woohooo, next I wanted to take a look into logins. I knew I wanted to make a dashboard system. Where an admin/worker can edit inventory stock and view orders. This meant I needed to find a way where a login allowed a certain page to load. I could get this done with Firebase's Auth system. So, following a tutorial, I pulled code and made some edits to create a Protected Route. Today was a lucky one, and I got no errors on run. Perfect, so now when anyone goes to the /dashboard page, it will redirect to the login page if a user isn't detected. I'll later have to find a way to manage users, but otherwise this worked great! I told myself no more firebase, but I also wanted to figure out how to ADD data to a firebase collection. 
