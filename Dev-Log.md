@@ -87,7 +87,7 @@ Today I wanted to find out a way to display a user's name when logged in. Not on
 ```
 this is the user: [object Object]
 ```
-Seems like I was missing the .providerData so I did this instead and got null outputs on the Name and PhotoURL.
+Seems like I was missing the .providerData so I did this. I threw some console logs into my componentDidMount()
 ```
 if (user != null) {
  user.providerData.forEach(function (profile) {
@@ -98,3 +98,4 @@ if (user != null) {
  console.log("  Photo URL: " + profile.photoURL);
 });
 ```
+And seems like the displayName and photoURL printed out as null. Because of the way firebase set up, developers didn't allow more than one thing to be set in the .createUserWithEmailAndPassword(email.value, password.value) params. So technically if I wanted to set a display name or photoURL I could only do so through the firebase console. Not through my html render. 
