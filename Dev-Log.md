@@ -83,7 +83,7 @@ addPaper = () => {....};
 This worked, but when it .set() to the firebase collection, numbers are saving as strings instead of #'s. Will have to debug. 
 
 ## Day Six: Connect Login to User Data
-Today I wanted to find out a way to display a user's name when logged in. Not only will this give us a little greeting at the top, but it would also allow us to give accountability to orders. Read up on the [Firebase User Documentation](https://firebase.google.com/docs/auth/web/manage-users) and settled on exploring the .auth() method for pulling data. I wasn't too sure where this data was coming from since a user collection wasn't made in my database. So I built a component, pulled it through the dashboard and did a console log to see what info was available. And this was the output: 
+(10 July 2020) Today I wanted to find out a way to display a user's name when logged in. Not only will this give us a little greeting at the top, but it would also allow us to give accountability to orders. Read up on the [Firebase User Documentation](https://firebase.google.com/docs/auth/web/manage-users) and settled on exploring the .auth() method for pulling data. I wasn't too sure where this data was coming from since a user collection wasn't made in my database. So I built a component, pulled it through the dashboard and did a console log to see what info was available. And this was the output: 
 ```
 this is the user: [object Object]
 ```
@@ -99,3 +99,9 @@ if (user != null) {
 });
 ```
 And seems like the displayName and photoURL printed out as null. Because of the way firebase set up, developers didn't allow more than one thing to be set in the .createUserWithEmailAndPassword(email.value, password.value) params. So technically if I wanted to set a display name or photoURL I could only do so through the firebase console. Not through my html render. 
+## Day Seven: Order Status, Order Page, "Hi {currentUser}", Popups
+(11 July 2020) 
+## Day Eight: Minor Fixes, Search Autocomplete, Order Confirmation
+(12 July 2020)
+## Day Nine: Hamborgor Menu 
+(13 July 2020)
